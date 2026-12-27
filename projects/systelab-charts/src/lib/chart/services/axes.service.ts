@@ -11,7 +11,15 @@ export class AxesService {
 
     public mapConfiguration(configuration: ChartConfiguration): (LinearScale | LogarithmicScale | TimeScale | undefined) {
         const { labels, axes } = configuration;
-        const scales = axes?.dataAxes ?? {};
+        // refresh() maps the same configuration again. Keep generated tick
+        // callbacks and fit hooks on the chart instance only.
+        const scales: Axis = {};
+        for (const [id, axis] of Object.entries(axes?.dataAxes ?? {})) {
+            scales[id] = { ...axis };
+            if (axis?.ticks) {
+                scales[id].ticks = { ...axis.ticks };
+            }
+        }
 
         if (scales && !('x' in scales)) {
             scales.x = {};
@@ -37,6 +45,14 @@ export class AxesService {
     private applyTickConfigurations(scales: Axis): void {
         Object.keys(scales).forEach((axisId) => {
             const axis = scales[axisId] as AxisWithFitHook;
+            const decimals = axis?.ticks?.decimals;
+            const numeric = !axis?.type || axis.type === SCALE_TYPE.LINEAR || axis.type === SCALE_TYPE.LOGARITHMIC;
+            const fixedDecimals = numeric && Number.isInteger(decimals) &&
+                decimals >= 0 && decimals <= 100 && !axis.ticks.callback;
+            if (fixedDecimals) {
+                axis.ticks.callback = (value) => typeof value === 'number' ? value.toFixed(decimals) : String(value);
+            }
+
             const initialTick: boolean = axis?.ticks?.initialTick === true;
             const finalTick: boolean = axis?.ticks?.finalTick === true;
 
@@ -57,7 +73,7 @@ export class AxesService {
             axis.afterFit = (scale: FinalTickScale) => {
                 previousAfterFit?.(scale);
                 if (initialTick) {
-                    this.pinFirstTickToScaleMin(scale);
+                    this.pinFirstTickToScaleMin(scale, fixedDecimals ? decimals : undefined);
                 }
 
                 if (finalTick) {
@@ -76,7 +92,7 @@ export class AxesService {
         });
     }
 
-    private pinFirstTickToScaleMin(scale: FinalTickScale): void {
+    private pinFirstTickToScaleMin(scale: FinalTickScale, decimals?: number): void {
         const ticks = scale?.ticks;
         if (!ticks?.length) {
             return;
@@ -96,15 +112,18 @@ export class AxesService {
             initialTickValue = scale._adapter.startOf(scale.min, scale._unit);
         }
 
+        const label = decimals == null
+            ? this.formatInitialTickLabel(scale, initialTickValue)
+            : initialTickValue.toFixed(decimals);
         if (shouldReplace) {
             ticks[edgeIndex].value = scale.min;
-            ticks[edgeIndex].label = this.formatInitialTickLabel(scale, initialTickValue);
+            ticks[edgeIndex].label = label;
             return;
         }
 
         const labeledTick: TickItem = {
             value: scale.min,
-            label: this.formatInitialTickLabel(scale, initialTickValue),
+            label,
         };
 
         if (reversed) {

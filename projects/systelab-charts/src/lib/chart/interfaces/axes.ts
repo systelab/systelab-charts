@@ -58,6 +58,7 @@ export interface Ticks {
     min?: number;
     max?: number;
     stepSize?: number;
+    decimals?: number; // fixed decimal places for numeric tick labels
     autoSkip?: boolean;
     initialTick?: boolean; // default true
     finalTick?: boolean; // default true

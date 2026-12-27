@@ -136,6 +136,7 @@ Multiple charts example:
 |---------------|:--------------------------:|:-------:|-------------------------------------------------------------------|
 | min           |           number           |         | Min value for the axis                                            |
 | max           |           number           |         | Max value for the axis                                            |
+| decimals      |           number           |         | Fixed decimal places for numeric tick labels (0–100). For example, `ticks: { decimals: 2 }` displays 1.5 as 1.50. A custom callback takes priority. |
 | stepSize      |           number           |         | Set the steps between axis values                                 |
 | display       |          boolean           |  true   | Set to false if you do not want to see the ticks on the axis      |
 | maxTickLimit  |           number           |         | Set the steps between axis values                                 |
