@@ -219,6 +219,22 @@ Draw a simple line
 | borderColor | string | black | Define the color of the line |
 | borderWidth | string |  | Define the width of the line |
 
+### Chart title
+
+For `<systelab-chart [config]="config"></systelab-chart>`, set `title` alongside `legend` on the chart configuration.
+Use `display: true` to show it, or omit `title` to keep the Chart.js defaults.
+
+```typescript
+config: ChartConfiguration = {
+    type: ChartType.bar,
+    labels: { data: ['January', 'February'] },
+    datasets: [{ label: 'Orders', data: [12, 18] }],
+    title: { display: true, text: 'Monthly totals' },
+};
+```
+
+The component passes these options to `options.plugins.title` in Chart.js. The legend and tooltip have separate titles.
+
 ### Tooltips
 
 You can configure the content of the tooltips and the style.

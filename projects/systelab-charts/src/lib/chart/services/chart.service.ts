@@ -94,6 +94,7 @@ export class ChartService {
                     annotation: {
                         annotations,
                     },
+                    ...(chartConfiguration.title && { title: chartConfiguration.title }),
                     legend,
                     tooltip,
                     zoom,

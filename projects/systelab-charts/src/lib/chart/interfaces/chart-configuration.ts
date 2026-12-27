@@ -1,3 +1,4 @@
+import type { TitleOptions } from 'chart.js';
 import { Axes } from './axes';
 import { Dataset } from './dataset';
 import { AnnotationTypes } from './annotation';
@@ -19,6 +20,7 @@ export interface ChartConfiguration {
     annotations?: AnnotationTypes[];
     tooltip?: Tooltip;
     customTooltip?: CustomTooltipFn
+    title?: Partial<TitleOptions>;
     legend?: Legend;
     grid?: {
         enabled: boolean; // pie and doughnut
