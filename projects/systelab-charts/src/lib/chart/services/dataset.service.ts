@@ -44,18 +44,20 @@ export class DatasetService {
     private mapDataset(chartType: ChartType, inputDataset: Dataset, colorNumber: number,
                        legend: Legend, cx: CanvasRenderingContext2D): object {
         let borderColor: any;
-        let backgroundColor: any;
+        let backgroundColor: any = inputDataset.backgroundColor;
         if (inputDataset.isGradient) {
             const gradientStroke = cx.createLinearGradient(500, 0, 100, 0);
             gradientStroke.addColorStop(0, this.toRGBA(this.defaultColors[0], 1));
             gradientStroke.addColorStop(1, this.toRGBA(this.defaultColors[1], 1));
             borderColor = gradientStroke;
-            backgroundColor = gradientStroke;
+            backgroundColor ??= gradientStroke;
         } else if ((['pie','doughnut','polarArea'].includes(chartType)) && !inputDataset.type) {
             const { borderColorList: computedBorderColorList,
                 backgroundColorList: computedBackgroundColorList} = this.getPieDoughnutPolarAreaColors(inputDataset);
             borderColor = computedBorderColorList;
-            backgroundColor = computedBackgroundColorList;
+            if (typeof inputDataset.backgroundColor !== 'string') {
+                backgroundColor = computedBackgroundColorList;
+            }
         } else {
             borderColor = this.toRGBA(this.defaultColors[colorNumber], 1);
             if (!!inputDataset.border) {
@@ -91,7 +93,7 @@ export class DatasetService {
             data: inputDataset.data,
             yAxisID: inputDataset.yAxisID,
             fill: inputDataset.fill,
-            backgroundColor: inputDataset.backgroundColor ?? backgroundColor,
+            backgroundColor,
             borderColor: ('border' in inputDataset && 'color' in inputDataset.border) ? (inputDataset.border as any).color : borderColor,
             borderWidth: ('border' in inputDataset && 'width' in inputDataset.border) ? (inputDataset.border as any).width : 2,
             pointRadius: inputDataset?.pointRadius ?? 5,
@@ -129,11 +131,10 @@ export class DatasetService {
             } else {
                 borderColorList.push(this.toRGBA(this.defaultColors[colorNumber], 1));
             }
-            if (dataset.backgroundColor && Array.isArray(dataset.backgroundColor) &&  dataset.backgroundColor[j]) {
-                backgroundColorList.push(this.toRGBA(dataset.backgroundColor[j] as number[], 1));
-            } else {
-                backgroundColorList.push(this.toRGBA(this.defaultColors[colorNumber], 1));
-            }
+            const color = Array.isArray(dataset.backgroundColor) ? dataset.backgroundColor[j] : undefined;
+            backgroundColorList.push(Array.isArray(color)
+                ? this.toRGBA(color.slice(0, 3), color[3])
+                : color ?? this.toRGBA(this.defaultColors[colorNumber], 1));
 
             colorNumber++;           
         }
