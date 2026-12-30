@@ -28,6 +28,10 @@ cd dist/systelab-charts
 npm publish
 ```
 
+## Unit tests
+
+Run `npm ci` and `npm test` to test both the library and the showcase. The Angular CLI runs Vitest with jsdom, so a Chrome installation or a previous library build is not required. Use `npx ng test showcase` or `npx ng test systelab-charts` to watch one project locally.
+
 ## Documentation
 
 Read the [provided documentation](https://github.com/systelab/systelab-charts/blob/master/projects/systelab-charts/README.md) to use the library

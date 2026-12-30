@@ -9,7 +9,7 @@
     "build-showcase": "ng build showcase --configuration production",
     "build-lib": "ng build systelab-charts --configuration production",
     "build-lib-for-dev": "ng build systelab-charts",
-    "test": "ng test --watch=false --browsers=ChromeHeadless",
+    "test": "ng test --watch=false",
     "lint": "ng lint",
     "e2e": "ng e2e"
   },
@@ -40,6 +40,7 @@
     "@angular-eslint/eslint-plugin-template": "21.0.0",
     "@angular-eslint/schematics": "21.0.0",
     "@angular-eslint/template-parser": "21.0.0",
+    "@angular/build": "21.1.0",
     "@angular/cli": "21.0.5",
     "@angular/compiler-cli": "21.0.8",
     "@angular/language-service": "21.0.8",
@@ -50,20 +51,16 @@
     "@typescript-eslint/eslint-plugin": "8.52.0",
     "@typescript-eslint/parser": "8.52.0",
     "@typescript-eslint/utils": "8.52.0",
+    "@vitest/coverage-v8": "4.1.10",
     "eslint": "9.39.2",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsdoc": "62.0.0",
     "eslint-plugin-prefer-arrow": "1.2.3",
-    "jasmine-core": "5.13.0",
     "jasmine-spec-reporter": "7.0.0",
-    "karma": "6.4.4",
-    "karma-chrome-launcher": "3.2.0",
-    "karma-coverage": "2.2.1",
-    "karma-coverage-istanbul-reporter": "3.0.3",
-    "karma-jasmine": "5.1.0",
-    "karma-jasmine-html-reporter": "2.1.0",
+    "jsdom": "26.1.0",
     "ng-packagr": "21.0.1",
     "ts-node": "10.9.2",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
   }
 }

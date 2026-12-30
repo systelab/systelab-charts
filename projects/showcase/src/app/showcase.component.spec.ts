@@ -1,42 +1,14 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { ShowcaseComponent } from './showcase.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { ShowcaseChartLegacyComponent } from './components/showcase-chart-legacy/showcase-chart-legacy.component';
-import { BrowserModule } from '@angular/platform-browser';
-import { SystelabChartsModule } from 'systelab-charts';
-import { FormsModule } from '@angular/forms';
-import { ShowcaseChartsComponent } from './components/showcase-charts.component';
-import { ShowcaseTitleComponent } from './components/showcase-title.component';
-import 'zone.js/testing';
+import { ShowcaseModule } from './showcase.module';
 
+describe('ShowcaseComponent', () => {
+  it('renders the chart selector', async () => {
+    await TestBed.configureTestingModule({ imports: [ShowcaseModule] }).compileComponents();
+    const fixture = TestBed.createComponent(ShowcaseComponent);
+    fixture.detectChanges();
 
-describe('ShowCaseComponent', () => {
-	let fixture;
-	let component;
-
-	beforeEach(waitForAsync(() => {
-		TestBed.configureTestingModule({
-			imports:      [
-				BrowserModule,
-				BrowserAnimationsModule,
-				FormsModule,
-				SystelabChartsModule
-			],
-			declarations: [
-				ShowcaseComponent,
-				ShowcaseTitleComponent,
-				ShowcaseChartLegacyComponent,
-				ShowcaseChartsComponent
-			]
-		}).compileComponents();
-
-		fixture = TestBed.createComponent(ShowcaseComponent);
-		fixture.detectChanges();
-		component = fixture.debugElement.componentInstance;
-	}));
-
-	it('should create the app', (() => {
-		expect(component).toBeTruthy();
-	}));
-
+    const buttons = Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button'));
+    expect(buttons.map(button => button.textContent?.trim())).toEqual(['Legacy', 'New', 'Both']);
+  });
 });
